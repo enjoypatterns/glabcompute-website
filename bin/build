@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Build the production site into _site/
+set -e
+cd "$(dirname "$0")/.."
+source bin/env
+command -v bundle >/dev/null || gem install --user-install bundler
+bundle check >/dev/null 2>&1 || bundle install
+JEKYLL_ENV=production exec bundle exec jekyll build "$@"

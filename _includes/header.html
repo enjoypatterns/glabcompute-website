@@ -1,0 +1,24 @@
+{%- assign home = '/' | relative_url -%}
+{%- if page.url == '/' -%}
+  {%- assign p = '' -%}
+{%- else -%}
+  {%- assign p = home -%}
+{%- endif -%}
+<header class="nav" id="nav">
+  <div class="wrap nav__inner">
+    <a class="nav__logo" href="{{ home }}" aria-label="glabCompute — home">
+      <img src="{{ '/assets/img/logo.svg' | relative_url }}" alt="glabCompute" width="1200" height="203">
+    </a>
+    <nav class="nav__links" id="menu" aria-label="Main">
+      <a href="{{ p }}#services">Services</a>
+      <a href="{{ p }}#experience">Experience</a>
+      <a href="{{ '/showcase/' | relative_url }}"{% if page.url contains '/showcase' %} aria-current="page"{% endif %}>Showcase</a>
+      <a href="{{ p }}#process">Process</a>
+      <a href="{{ '/blog/' | relative_url }}"{% if page.url contains '/blog' %} aria-current="page"{% endif %}>Blog</a>
+      <a class="btn btn--sm" href="{{ p }}#contact">Start a project</a>
+    </nav>
+    <button class="nav__toggle" id="navToggle" aria-expanded="false" aria-controls="menu" aria-label="Menu">
+      <span></span><span></span>
+    </button>
+  </div>
+</header>

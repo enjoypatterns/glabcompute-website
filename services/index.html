@@ -1,0 +1,51 @@
+---
+layout: default
+title: "Software Development Services"
+description: "Bespoke software development services: web apps, mobile apps, tailored business software, AI workflows and maintenance. UK-based, working worldwide."
+permalink: /services/
+---
+
+<section class="pagehero">
+  <div class="wrap">
+    <p class="eyebrow reveal">Services</p>
+    <h1 class="pagehero__title reveal">Software development services.</h1>
+    <p class="pagehero__sub reveal">
+      Tailored software for your business, from a first app to the upkeep of systems
+      already running. Built on ten years of enterprise engineering where heavy load
+      and security come with the job.
+    </p>
+  </div>
+</section>
+
+<section class="section section--flush">
+  <div class="wrap">
+    {%- assign services = site.services | sort: "order" -%}
+    <div class="cards cards--2">
+      {%- for s in services %}
+      <article class="card reveal">
+        <h2 class="card__title-lg"><a href="{{ s.url | relative_url }}">{{ s.short_title }}</a></h2>
+        <p>{{ s.summary }}</p>
+        <a class="arrowlink" href="{{ s.url | relative_url }}">Learn more<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </article>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section cta">
+  <div class="wrap cta__inner reveal">
+    <h2>Not sure which one you need?</h2>
+    <a class="btn" href="{{ '/#contact' | relative_url }}">Describe the problem</a>
+  </div>
+</section>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": {{ '/' | absolute_url | jsonify }} },
+    { "@type": "ListItem", "position": 2, "name": "Services", "item": {{ '/services/' | absolute_url | jsonify }} }
+  ]
+}
+</script>

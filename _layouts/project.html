@@ -1,0 +1,60 @@
+---
+layout: default
+---
+<article class="article">
+  <div class="wrap wrap--narrow">
+    <a class="backlink" href="{{ '/showcase/' | relative_url }}">
+      <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M14 8H3M7 4L3 8l4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      All work
+    </a>
+    <header class="article__head">
+      <div class="article__meta">
+        <span class="accent">{{ page.kind }}</span>
+        {%- if page.year %}<span class="dot" aria-hidden="true">/</span><span>{{ page.year }}</span>{% endif %}
+      </div>
+      <h1>{{ page.title }}</h1>
+        {%- if page.summary %}<p class="article__standfirst">{{ page.summary }}</p>{% endif %}
+      <dl class="factbar">
+        {%- if page.client %}<div><dt>Client</dt><dd>{{ page.client }}</dd></div>{% endif %}
+        <div><dt>Scope</dt><dd>{{ page.scope | default: page.kind }}</dd></div>
+        {%- if page.duration %}<div><dt>Duration</dt><dd>{{ page.duration }}</dd></div>{% endif %}
+        {%- if page.metric_value %}<div><dt>{{ page.metric_label }}</dt><dd class="accent">{{ page.metric_value }}</dd></div>{% endif %}
+      </dl>
+      {%- if page.app_store_url or page.website_url %}
+      <div class="article__links">
+        {%- if page.app_store_url %}<a class="btn btn--sm" href="{{ page.app_store_url }}" rel="noopener" target="_blank">App Store<svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>{% endif %}
+        {%- if page.website_url %}<a class="btn btn--sm btn--ghost" href="{{ page.website_url }}" rel="noopener" target="_blank">{{ page.website_url | remove: 'https://' | remove: 'http://' }}<svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>{% endif %}
+      </div>
+      {%- endif %}
+    </header>
+    <div class="prose">
+      {{ content }}
+    </div>
+    {%- if page.tags %}
+    <div class="article__stack">
+      <h4>Built with</h4>
+      <ul class="tags tags--lg">{% for t in page.tags %}<li>{{ t }}</li>{% endfor %}</ul>
+    </div>
+    {%- endif %}
+    <div class="article__foot">
+      <p>Need something similar? <a href="{{ '/#contact' | relative_url }}">Start a project</a>.</p>
+    </div>
+  </div>
+</article>
+
+{%- assign others = site.projects | where_exp: "p", "p.url != page.url" -%}
+{%- if others.size > 0 %}
+<section class="section section--flush">
+  <div class="wrap">
+    <div class="section__head">
+      <span class="num">→</span>
+      <h2>More work</h2>
+    </div>
+    <div class="cards">
+      {%- for pr in others limit: 3 %}
+        {% include project-card.html project=pr %}
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+{%- endif %}

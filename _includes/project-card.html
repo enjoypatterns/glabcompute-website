@@ -1,0 +1,23 @@
+{%- assign pr = include.project -%}
+<a class="pcard{% if include.compact %} pcard--compact{% endif %} reveal" href="{{ pr.url | relative_url }}" data-kind="{{ pr.kind | slugify }}">
+  <span class="pcard__grid" aria-hidden="true"></span>
+  <div class="pcard__head">
+    <span class="pcard__kind">{{ pr.kind }}</span>
+    {%- if pr.year %}<span class="pcard__year">{{ pr.year }}</span>{% endif %}
+  </div>
+  <h3 class="pcard__title">{{ pr.title }}</h3>
+  {%- if pr.client %}<p class="pcard__client">{{ pr.client }}</p>{% endif %}
+  <p class="pcard__sum">{{ pr.summary }}</p>
+  {%- if pr.metric_value %}
+  <div class="pcard__metric">
+    <strong>{{ pr.metric_value }}</strong>
+    <span>{{ pr.metric_label }}</span>
+  </div>
+  {%- endif %}
+  {%- if pr.tags %}
+  <ul class="tags">
+    {%- for t in pr.tags %}<li>{{ t }}</li>{% endfor -%}
+  </ul>
+  {%- endif %}
+  <span class="pcard__go">View project<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+</a>

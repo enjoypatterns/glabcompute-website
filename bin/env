@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+# Puts a Jekyll-capable Ruby on PATH for the current shell.
+# Homebrew's ruby is keg-only, so it is not on PATH by default.
+# Sourced by bin/serve and bin/build; you never need to run it directly.
+
+for prefix in /opt/homebrew/opt/ruby /usr/local/opt/ruby; do
+  if [ -x "$prefix/bin/ruby" ]; then
+    export PATH="$prefix/bin:$PATH"
+    # gem executables (bundler, jekyll) install here
+    gem_bin="$("$prefix/bin/ruby" -e 'print Gem.user_dir')/bin"
+    [ -d "$gem_bin" ] && export PATH="$gem_bin:$PATH"
+    break
+  fi
+done
+
+ruby_version="$(ruby -e 'print RUBY_VERSION' 2>/dev/null || echo none)"
+case "$ruby_version" in
+  none)
+    echo "No ruby found. Install one:  brew install ruby" >&2
+    exit 1 ;;
+  1.*|2.*)
+    echo "ruby $ruby_version is too old for Jekyll (needs 3.0+)." >&2
+    echo "Install a current one:  brew install ruby" >&2
+    exit 1 ;;
+esac

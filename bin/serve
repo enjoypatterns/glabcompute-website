@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Build the site and serve it with live reload at http://127.0.0.1:4000
+set -e
+cd "$(dirname "$0")/.."
+source bin/env
+command -v bundle >/dev/null || gem install --user-install bundler
+bundle check >/dev/null 2>&1 || bundle install
+exec bundle exec jekyll serve --livereload "$@"

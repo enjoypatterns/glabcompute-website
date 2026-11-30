@@ -1,0 +1,52 @@
+---
+layout: default
+---
+{%- assign words = content | number_of_words -%}
+{%- assign mins = words | divided_by: 200 | plus: 1 -%}
+<article class="article">
+  <div class="wrap wrap--narrow">
+    <a class="backlink" href="{{ '/blog/' | relative_url }}">
+      <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M14 8H3M7 4L3 8l4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      All posts
+    </a>
+    <header class="article__head">
+      <div class="article__meta">
+        <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%d %B %Y" }}</time>
+        <span class="dot" aria-hidden="true">/</span>
+        <span>{{ mins }} min read</span>
+      </div>
+      <h1>{{ page.title }}</h1>
+      {%- if page.description %}<p class="article__standfirst">{{ page.description }}</p>{% endif %}
+      {%- if page.tags and page.tags.size > 0 %}
+      <ul class="tags tags--lg">{% for t in page.tags %}<li>{{ t }}</li>{% endfor %}</ul>
+      {%- endif %}
+    </header>
+    <div class="prose">
+      {{ content }}
+    </div>
+    <div class="article__foot">
+      <p>Working on something like this? <a href="{{ '/#contact' | relative_url }}">Tell us about it</a>.</p>
+    </div>
+  </div>
+</article>
+
+{%- assign prev = page.previous -%}
+{%- assign next = page.next -%}
+{%- if prev or next %}
+<nav class="pagernav" aria-label="More posts">
+  <div class="wrap wrap--narrow pagernav__inner">
+    {%- if prev %}
+    <a class="pager pager--prev" href="{{ prev.url | relative_url }}">
+      <span class="pager__label">Previous</span>
+      <span class="pager__title">{{ prev.title }}</span>
+    </a>
+    {%- else %}<span></span>{% endif %}
+    {%- if next %}
+    <a class="pager pager--next" href="{{ next.url | relative_url }}">
+      <span class="pager__label">Next</span>
+      <span class="pager__title">{{ next.title }}</span>
+    </a>
+    {%- endif %}
+  </div>
+</nav>
+{%- endif %}

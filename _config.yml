@@ -1,0 +1,95 @@
+# ---------------------------------------------------------------
+# glabCompute — site configuration
+# ---------------------------------------------------------------
+
+title: glabCompute
+tagline: Tailored software for your business
+description: >-
+  Tailored software for your business: web apps, mobile apps and AI workflows,
+  built and maintained by glabCompute. UK-based, working with clients worldwide.
+email: hello@glabcompute.com
+logo: /assets/img/icon-512.png
+locale: en_GB
+author:
+  name: Georgios Lamprakis
+social:
+  name: glabCompute
+twitter:
+  card: summary_large_image
+
+# Google Analytics 4 measurement ID (G-XXXXXXXXXX). The tag is only added to
+# production builds (JEKYLL_ENV=production), so local `./bin/serve` is not tracked.
+google_analytics: ""
+
+# Set `url` to your live domain.
+# GitHub Pages project site (https://<user>.github.io/glab-compute):
+#   url: "https://<user>.github.io"
+#   baseurl: "/glab-compute"
+# Custom domain or <user>.github.io repo: leave baseurl empty.
+url: "https://glabcompute.com"
+baseurl: ""
+
+# ---------------------------------------------------------------
+
+markdown: kramdown
+highlighter: rouge
+permalink: /blog/:year/:month/:title/
+timezone: Europe/Athens
+
+kramdown:
+  input: GFM
+  hard_wrap: false
+  syntax_highlighter: rouge
+
+plugins:
+  - jekyll-feed
+  - jekyll-sitemap
+  - jekyll-seo-tag
+
+feed:
+  path: /feed.xml
+
+collections:
+  services:
+    output: true
+    permalink: /services/:name/
+  projects:
+    output: true
+    permalink: /showcase/:name/
+
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+      author: Georgios Lamprakis
+  - scope:
+      path: ""
+      type: projects
+    values:
+      layout: project
+  - scope:
+      path: ""
+      type: services
+    values:
+      layout: service
+  - scope:
+      path: ""
+    values:
+      layout: default
+      image: /assets/img/og-image.png
+
+exclude:
+  - bin
+  - RUNNING.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - README.md
+  - .jekyll-cache
+  - glabcompute-logo.svg
+  - glabcompute-logo-flat.svg
+  - glabcompute-logo-mono.svg
+  - glabcompute-logo-lightgrey.svg
+  - Gemini_Generated_Image_v4n4klv4n4klv4n4.jpeg

@@ -1,0 +1,44 @@
+---
+layout: default
+title: Showcase
+description: "Software built and shipped by glabCompute, including mobile apps published on the App Store."
+permalink: /showcase/
+---
+
+<section class="pagehero">
+  <div class="wrap">
+    <p class="eyebrow reveal">Showcase</p>
+    <h1 class="pagehero__title reveal">Work shipped.</h1>
+    <p class="pagehero__sub reveal">
+      Products designed, built and released by glabCompute. Client work is added here
+      once projects are complete and the client has agreed to be named.
+    </p>
+  </div>
+</section>
+
+<section class="section section--flush">
+  <div class="wrap">
+    {%- assign projects = site.projects | sort: "order" -%}
+    <div class="filters reveal" id="filters" role="group" aria-label="Filter work by type">
+      <button class="filter is-active" data-filter="all" aria-pressed="true">All<span>{{ projects.size }}</span></button>
+      {%- assign kinds = projects | map: "kind" | uniq -%}
+      {%- for k in kinds -%}
+      {%- assign n = projects | where: "kind", k | size -%}
+      <button class="filter" data-filter="{{ k | slugify }}" aria-pressed="false">{{ k }}<span>{{ n }}</span></button>
+      {%- endfor %}
+    </div>
+    <div class="cards" id="projectGrid">
+      {%- for pr in projects %}
+        {% include project-card.html project=pr %}
+      {%- endfor %}
+    </div>
+    <p class="empty" id="emptyState" hidden>Nothing under that filter yet.</p>
+  </div>
+</section>
+
+<section class="section cta">
+  <div class="wrap cta__inner reveal">
+    <h2>Need tailored software for your business?</h2>
+    <a class="btn" href="{{ '/#contact' | relative_url }}">Start a project</a>
+  </div>
+</section>
