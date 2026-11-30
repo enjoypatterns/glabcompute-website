@@ -19,7 +19,7 @@ twitter:
 
 # Google Analytics 4 measurement ID (G-XXXXXXXXXX). The tag is only added to
 # production builds (JEKYLL_ENV=production), so local `./bin/serve` is not tracked.
-google_analytics: ""
+google_analytics: "G-JLVL8E8CK8"
 
 # Set `url` to your live domain.
 # GitHub Pages project site (https://<user>.github.io/glab-compute):
