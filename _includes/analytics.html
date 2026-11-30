@@ -1,9 +1,19 @@
 {%- if site.google_analytics and jekyll.environment == "production" and page.analytics != false %}
-<script async src="https://www.googletagmanager.com/gtag/js?id={{ site.google_analytics }}"></script>
 <script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', '{{ site.google_analytics }}');
+  // Google Analytics loads only after the visitor accepts cookies (see the consent banner).
+  window.GA_ID = '{{ site.google_analytics }}';
+  window.loadAnalytics = function () {
+    if (window.gaLoaded) return;
+    window.gaLoaded = true;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { dataLayer.push(arguments); };
+    gtag('js', new Date());
+    gtag('config', window.GA_ID);
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + window.GA_ID;
+    document.head.appendChild(s);
+  };
+  try { if (localStorage.getItem('cookie-consent') === 'granted') window.loadAnalytics(); } catch (e) {}
 </script>
 {%- endif %}

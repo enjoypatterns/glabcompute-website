@@ -8,6 +8,9 @@
       <a href="{{ '/blog/' | relative_url }}">Blog</a>
       <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
       <a href="mailto:{{ site.email }}">Email</a>
+      {%- if site.google_analytics and jekyll.environment == "production" and page.analytics != false %}
+      <button class="footer__btn" type="button" id="cookieSettings">Cookie settings</button>
+      {%- endif %}
     </nav>
     <p class="footer__meta">&copy; <span id="year">{{ site.time | date: '%Y' }}</span> glabCompute. All rights reserved.</p>
     <p class="footer__meta">Tailored software for your business. UK-based, working with clients worldwide.</p>

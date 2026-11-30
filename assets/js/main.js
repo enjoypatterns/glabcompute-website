@@ -83,4 +83,46 @@
       if (empty) empty.hidden = shown !== 0;
     });
   }
+  /* ---------- cookie consent (Google Analytics loads only on Accept) ---------- */
+  var banner = $('cookieBanner');
+  if (banner) {
+    var KEY = 'cookie-consent';
+    var stored = null;
+    try { stored = localStorage.getItem(KEY); } catch (e) {}
+
+    var clearGaCookies = function () {
+      document.cookie.split(';').forEach(function (c) {
+        var name = c.split('=')[0].trim();
+        if (name.indexOf('_ga') !== 0) return;
+        var host = location.hostname;
+        [host, '.' + host, '.' + host.replace(/^www\./, '')].forEach(function (d) {
+          document.cookie = name + '=; Max-Age=0; path=/; domain=' + d;
+        });
+        document.cookie = name + '=; Max-Age=0; path=/';
+      });
+    };
+
+    if (!stored) banner.hidden = false;
+    if (stored === 'denied') clearGaCookies();
+
+    banner.addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-consent]');
+      if (!btn) return;
+      var choice = btn.dataset.consent;
+      try { localStorage.setItem(KEY, choice); } catch (err) {}
+      banner.hidden = true;
+      if (choice === 'granted') {
+        if (window.loadAnalytics) window.loadAnalytics();
+      } else {
+        // Stop a running tag from rewriting its cookies, then remove them.
+        if (window.GA_ID) window['ga-disable-' + window.GA_ID] = true;
+        clearGaCookies();
+        // Analytics may already be running from an earlier Accept: reload so it stops.
+        if (window.gaLoaded) location.reload();
+      }
+    });
+
+    var settings = $('cookieSettings');
+    if (settings) settings.addEventListener('click', function () { banner.hidden = false; });
+  }
 })();
