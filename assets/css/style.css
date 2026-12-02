@@ -477,6 +477,9 @@ ul,ol{margin:0;padding:0;list-style:none}
   .cta__inner{flex-direction:column;align-items:flex-start}
 }
 .cards--2{grid-template-columns:repeat(2,1fr)}
+@media (max-width:720px){
+  .cards--2{grid-template-columns:1fr}
+}
 .card h2.card__title-lg{font-size:1.32rem;margin-bottom:12px;letter-spacing:-.03em}
 .card h2 a,.card h3 a{color:inherit}
 .card h2 a:hover,.card h3 a:hover{color:var(--yellow)}
