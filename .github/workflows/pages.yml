@@ -3,6 +3,9 @@ name: Build and deploy to GitHub Pages
 on:
   push:
     branches: [main]
+  # Rebuild daily so future-dated (scheduled) posts go live on their date.
+  schedule:
+    - cron: "15 6 * * *" # every day at 06:15 UTC
   workflow_dispatch:
 
 permissions:

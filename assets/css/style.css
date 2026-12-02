@@ -354,6 +354,8 @@ ul,ol{margin:0;padding:0;list-style:none}
   font-size:13.5px;font-weight:600;color:var(--text);transition:gap .18s ease,color .18s;
 }
 .pocard:hover .pocard__go{color:var(--yellow);gap:12px}
+.pocard--img{display:grid;grid-template-columns:minmax(220px,320px) 1fr;gap:30px;align-items:center}
+.pocard__img{width:100%;aspect-ratio:1200/630;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
 
 /* ---------- article (post + project) ---------- */
 .article{padding:clamp(40px,7vh,72px) 0 clamp(56px,8vh,88px)}
@@ -467,6 +469,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 }
 @media (max-width:720px){
   .pocard{padding:26px 22px}
+  .pocard--img{grid-template-columns:1fr;gap:20px}
   .pager{max-width:100%}
   .pagernav__inner{flex-direction:column}
   .pager--next{text-align:left;margin-left:0}

@@ -37,7 +37,8 @@ serve your customers, or be a tool for your own team in the field.
 
 glabCompute has designed, built and published its own app to the App Store:
 see [Hedgehog Bits](/showcase/hedgehog-bits/). The same process — from first
-build through store review to updates — applies to client apps.
+build through store review to updates — applies to client apps. Updates matter
+after launch too: see [why your app needs updating every year]({% post_url 2026-11-30-why-apps-need-updates %}).
 
 ## Related services
 

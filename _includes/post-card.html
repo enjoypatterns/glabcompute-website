@@ -1,7 +1,12 @@
 {%- assign po = include.post -%}
 {%- assign words = po.content | number_of_words -%}
 {%- assign mins = words | divided_by: 200 | plus: 1 -%}
-<a class="pocard reveal" href="{{ po.url | relative_url }}">
+{%- assign thumb = po.image.path -%}
+<a class="pocard{% if thumb %} pocard--img{% endif %} reveal" href="{{ po.url | relative_url }}">
+  {%- if thumb %}
+  <img class="pocard__img" src="{{ thumb | relative_url }}" width="{{ po.image.width | default: 1200 }}" height="{{ po.image.height | default: 630 }}" alt="" loading="lazy" decoding="async">
+  <div class="pocard__body">
+  {%- endif %}
   <div class="pocard__meta">
     <time datetime="{{ po.date | date_to_xmlschema }}">{{ po.date | date: "%d %b %Y" }}</time>
     <span class="dot" aria-hidden="true">/</span>
@@ -10,4 +15,7 @@
   <h3 class="pocard__title">{{ po.title }}</h3>
   <p class="pocard__sum">{{ po.description | default: po.excerpt | strip_html | strip_newlines | truncate: 165 }}</p>
   <span class="pocard__go">Read<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  {%- if thumb %}
+  </div>
+  {%- endif %}
 </a>

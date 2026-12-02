@@ -40,6 +40,7 @@ AI output can be wrong, so every workflow is designed with that in mind: tested
 on real examples from your business, with a person reviewing the output where
 mistakes would matter, and logging so you can see what it did. The same
 attention to security and data handling as any other enterprise system.
+{% include post-link.html slug="ai-for-small-business" prefix="For which jobs suit AI and which don't, see " text="where AI helps a small business and where it doesn't" suffix="." %}
 
 ## Related services
 
