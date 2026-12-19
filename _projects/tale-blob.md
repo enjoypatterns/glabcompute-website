@@ -3,7 +3,7 @@ title: Tale Blob
 client: glabCompute product
 kind: Mobile application
 year: 2026
-order: 2
+order: 3
 featured: true
 scope: Design, build, App Store release
 summary: A picture-card storytelling app that helps young children make up, record and share their own stories.

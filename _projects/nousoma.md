@@ -3,7 +3,7 @@ title: Nousoma
 client: glabCompute product
 kind: Mobile application
 year: 2026
-order: 4
+order: 5
 featured: true
 scope: Design, build, website, App Store release
 summary: An app blocker and routine builder for iPhone. Locked apps open after a short task, such as push-ups counted by the camera or a chess puzzle.

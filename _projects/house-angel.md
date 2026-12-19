@@ -3,7 +3,7 @@ title: House Angel
 client: glabCompute product
 kind: Mobile application
 year: 2026
-order: 3
+order: 4
 featured: true
 scope: Design, build, App Store release
 summary: A property handbook for landlords and homeowners, with photo inventories, inspection reports and maintenance reminders.
